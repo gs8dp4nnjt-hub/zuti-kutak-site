@@ -1,0 +1,1 @@
+import{t as e}from"./animate.D8GKwibL.js";import{t}from"./scroll.CpQzCGw1.js";var n=document.getElementById(`scroll-progress`);if(n){let r=window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;t(e(n,{scaleX:[0,1]},{easing:`linear`,duration:r?.01:1}),{target:document.documentElement,offset:[`start start`,`end end`]})}

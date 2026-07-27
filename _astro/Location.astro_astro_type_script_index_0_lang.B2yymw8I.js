@@ -1,0 +1,1 @@
+import{t as e}from"./animate.D8GKwibL.js";import{t}from"./stagger.BZktj1G0.js";import{t as n}from"./viewport.D1J-xvOd.js";var r=window.matchMedia(`(prefers-reduced-motion: reduce)`).matches,i=document.querySelector(`.location`);i&&n(i,()=>{e(i.querySelectorAll(`[data-animate]`),{opacity:[0,1],y:[r?4:20,0]},{delay:t(r?.02:.12),duration:r?.2:.7,easing:`ease-out`})});
