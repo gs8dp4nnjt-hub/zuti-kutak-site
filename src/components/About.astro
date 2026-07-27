@@ -1,0 +1,139 @@
+---
+import { Image } from "astro:assets";
+import { copy, type Lang } from "../data/copy";
+import { storefrontDetail } from "../data/photos";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = copy[lang];
+---
+
+<section class="about" id="about">
+  <div class="container about__grid">
+    <div class="about__copy">
+      <p class="eyebrow" data-animate data-anim="group">{t.about.eyebrow}</p>
+      <h2 class="section-heading" data-animate data-anim="group">{t.about.heading}</h2>
+      <p class="about__body" data-animate data-anim="group">{t.about.body}</p>
+    </div>
+    <div class="about__media">
+      <div class="about__duotone" id="about-duotone">
+        <Image
+          class="about__img about__img--duo"
+          src={storefrontDetail}
+          alt="Detalj žute signalizacije i natpisa 'Pancakes & Waffles' na izlogu Žutog kutka"
+          width={720}
+          height={720}
+          loading="lazy"
+          format="webp"
+        />
+        <Image
+          class="about__img about__img--color"
+          id="about-color-layer"
+          src={storefrontDetail}
+          alt=""
+          aria-hidden="true"
+          width={720}
+          height={720}
+          loading="lazy"
+          format="webp"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { animate, inView } from "motion";
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const copyEls = document.querySelectorAll(".about__copy [data-animate]");
+  const aboutSection = document.querySelector(".about");
+  if (aboutSection && copyEls.length) {
+    inView(aboutSection, () => {
+      animate(
+        copyEls,
+        { opacity: [0, 1], y: [reduceMotion ? 4 : 18, 0] },
+        { delay: (i) => i * (reduceMotion ? 0.02 : 0.07), duration: reduceMotion ? 0.2 : 0.6, easing: "ease-out" }
+      );
+    });
+  }
+
+  const duotone = document.getElementById("about-duotone");
+  const colorLayer = document.getElementById("about-color-layer");
+  if (duotone && colorLayer) {
+    inView(duotone, () => {
+      animate(
+        colorLayer,
+        { clipPath: ["inset(0 100% 0 0)", "inset(0 0% 0 0)"] },
+        { duration: reduceMotion ? 0.3 : 1.2, easing: [0.65, 0, 0.35, 1] }
+      );
+    });
+  }
+</script>
+
+<style>
+  .about {
+    padding-block: clamp(4rem, 8vw, 8rem);
+    background: var(--color-surface);
+  }
+
+  .about__grid {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .about__body {
+    max-width: 46ch;
+    margin-top: 1rem;
+  }
+
+  .about__media {
+    position: relative;
+  }
+
+  .about__duotone {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: 1.5rem;
+    overflow: hidden;
+  }
+
+  .about__duotone::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: color-mix(in srgb, var(--color-accent) 35%, transparent);
+    mix-blend-mode: color;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .about__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 15% 20%;
+    transform: scale(2.4);
+  }
+
+  .about__img--duo {
+    filter: sepia(0.55) saturate(3.2) hue-rotate(-8deg) brightness(0.96);
+  }
+
+  .about__img--color {
+    z-index: 2;
+    clip-path: inset(0 100% 0 0);
+  }
+
+  @media (min-width: 900px) {
+    .about__grid {
+      grid-template-columns: 1.1fr 0.9fr;
+    }
+  }
+</style>

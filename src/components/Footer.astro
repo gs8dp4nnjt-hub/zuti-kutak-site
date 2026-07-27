@@ -1,0 +1,86 @@
+---
+import { copy, type Lang } from "../data/copy";
+import { facts } from "../data/facts";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = copy[lang];
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div>
+      <p class="footer__brand">Žuti kutak</p>
+      <p class="footer__tagline">{t.hero.subtitle}</p>
+    </div>
+    <div>
+      <p class="footer__heading">{t.footer.hoursHeading}</p>
+      <p>{t.footer.hoursLine}</p>
+    </div>
+    <div>
+      <p class="footer__heading">{t.footer.addressHeading}</p>
+      <p>{facts.address}</p>
+    </div>
+    <div>
+      <p class="footer__heading">{t.footer.socialsHeading}</p>
+      <a class="link-underline" href={facts.facebook} target="_blank" rel="noopener noreferrer">Facebook</a>
+    </div>
+  </div>
+  <p class="footer__rights">&copy; {year} Žuti kutak. {t.footer.rights}</p>
+</footer>
+
+<style>
+  .footer {
+    padding: 3.5rem 0 2rem;
+    background: var(--color-text);
+    color: var(--color-bg);
+  }
+
+  .footer__grid {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer__brand {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.4rem;
+    margin: 0;
+  }
+
+  .footer__tagline {
+    font-style: italic;
+    opacity: 0.7;
+    margin: 0.2rem 0 0;
+  }
+
+  .footer__heading {
+    font-size: var(--step-meta);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 700;
+    opacity: 0.6;
+    margin: 0 0 0.4rem;
+  }
+
+  .footer p {
+    margin: 0 0 0.3rem;
+  }
+
+  .footer__rights {
+    margin-top: 2.5rem;
+    text-align: center;
+    font-size: var(--step-meta);
+    opacity: 0.55;
+  }
+
+  @media (min-width: 700px) {
+    .footer__grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>

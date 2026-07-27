@@ -1,0 +1,20 @@
+---
+import { facts } from "../data/facts";
+
+const reviewUrl = facts.reviewUrl;
+---
+
+<html lang="bs">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content={`0; url=${reviewUrl}`} />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Žuti kutak — Ostavi recenziju</title>
+    <script define:vars={{ reviewUrl }} is:inline>
+      window.location.replace(reviewUrl);
+    </script>
+  </head>
+  <body>
+    <p>Preusmjeravamo vas na Google recenzije… <a href={reviewUrl}>Kliknite ovdje</a> ako se stranica ne učita.</p>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Nav from "../../components/Nav.astro";
+import Hero from "../../components/Hero.astro";
+import About from "../../components/About.astro";
+import Offering from "../../components/Offering.astro";
+import Trust from "../../components/Trust.astro";
+import Location from "../../components/Location.astro";
+import Contact from "../../components/Contact.astro";
+import Footer from "../../components/Footer.astro";
+
+const lang = "bs" as const;
+---
+
+<Layout lang={lang} path="bs/">
+  <Nav lang={lang} />
+  <main>
+    <Hero lang={lang} />
+    <About lang={lang} />
+    <Offering lang={lang} />
+    <Trust lang={lang} />
+    <Location lang={lang} />
+    <Contact lang={lang} />
+  </main>
+  <Footer lang={lang} />
+</Layout>
